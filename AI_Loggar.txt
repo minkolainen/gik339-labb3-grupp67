@@ -1,0 +1,382 @@
+AI-logg (Microsoft Copilot) för Labb 3, grupp 67 
+
+ 
+
+Prompt: 
+
+hej, jag ska parkoda på en labb och nu behöver jag hjälp med att förstå alla uppgifter så jag bara kan köra på med mina delar, samt förstå min partners delar. Berätta så enkelt som möjligt vad jag ska göra och vad exakt allt betyder. generera ingen kod än, utan jag vill bara veta hur jag gör, vad saker betyder och vilka saker jag ska använda osv. Håll det även relativt kort och koncist, utan att sträva ifrån själva uppgiften för mycket.  
+
+[infogat server.js-fil] 
+
+Svar: 
+
+Hej Amina!! 💗🌸 Självklart! 
+
+Nu gör vi en hel genomgång av labb 3 och vi utgår från din fil server.js. 
+
+Vi ska tänka att du och din partner ska parkoda, alltså arbeta tillsammans med programmeringen. 
+
+Målet är att du ska: 
+
+✅ Förstå vad hela labben handlar om. 
+✅ Veta exakt vad varje uppgift innebär. 
+✅ Förstå vilka funktioner och begrepp ni behöver använda. 
+✅ Kunna arbeta självständigt med dina delar. 
+✅ Förstå vad din partner gör med sina delar. 
+✅ Förstå hur alla uppgifterna hänger ihop. 
+
+Jag kommer inte skriva någon färdig kod. Vi fokuserar på att förstå vad ni ska göra, hur ni ska tänka och varför. 
+
+🌸 Vad handlar labb 3 om? 
+
+Ni ska skapa en backend-server med JavaScript och Express. 
+
+Tänk dig en att-göra-lista där man kan: 
+
+Se alla uppgifter. 
+
+Lägga till nya uppgifter. 
+
+Söka efter en specifik uppgift. 
+
+Det är detta er server ska kunna göra. 
+
+Backend betyder den del av ett program som arbetar bakom kulisserna och hanterar information. 
+
+ 
+
+🌸 Vad finns redan i server.js? 
+
+Läraren har förberett tre viktiga saker: 
+
+Namn 
+
+Vad betyder det? 
+
+PORT 
+
+Bestämmer vilken port servern ska använda. Standard är 3000. 
+
+tasks 
+
+En array (lista) där uppgifterna sparas. 
+
+nextId() 
+
+En färdig funktion som skapar ID-nummer till nya uppgifter. 
+
+Viktigt: Ni ska inte ändra den befintliga koden ovanför kommentaren Uppsättning färdig. 
+
+ 
+
+🌸 Uppgift 0: Förberedelser 
+
+Vad ska ni göra? 
+
+Installera det som behövs för projektet. 
+
+Vad använder ni? 
+
+npm install 
+
+Det är ett kommando som ni skriver i terminalen i VS Code. 
+
+Vad betyder npm? 
+
+npm är ett verktyg som installerar färdiga paket som projektet behöver. 
+
+✅ Målet: Att projektet är redo för programmering. 
+
+ 
+
+🌸 Uppgift 1: Skapa servern 
+
+Vad ska ni göra? 
+
+Importera Express. 
+
+Skapa en Express-applikation. 
+
+Göra så att servern kan läsa JSON. 
+
+Starta servern med den befintliga variabeln PORT. 
+
+Vad behöver ni använda? 
+
+Funktion 
+
+Vad betyder den? 
+
+require() 
+
+Hämtar Express-modulen. 
+
+express() 
+
+Skapar Express-applikationen. 
+
+use() 
+
+Aktiverar funktioner i servern. 
+
+express.json() 
+
+Gör att servern kan läsa JSON-information. 
+
+listen() 
+
+Startar servern på en viss port. 
+
+Vad är JSON? 
+
+Ett format för att skicka information, exempelvis en uppgifts titel och datum. 
+
+✅ Målet: Att ha en fungerande server som kan ta emot JSON. 
+
+ 
+
+🌸 Uppgift 2: Hämta alla uppgifter 
+
+Vad ska ni göra? 
+
+Skapa endpointen GET /tasks. 
+
+Vad betyder det? 
+
+GET = hämta information. 
+
+/tasks = adressen där uppgifterna finns. 
+
+Endpoint = en adress och metod som servern hanterar. 
+
+När någon anropar GET /tasks ska servern skicka tillbaka alla uppgifter i tasks-arrayen. 
+
+Vad behöver ni använda? 
+
+Funktion 
+
+Vad betyder den? 
+
+get() 
+
+Skapar en GET-endpoint. 
+
+req 
+
+Informationen om förfrågan. 
+
+res 
+
+Används för att skicka tillbaka ett svar. 
+
+res.json() 
+
+Skickar tillbaka information i JSON-format. 
+
+✅ Målet: Att kunna visa alla uppgifter som finns sparade. 
+
+ 
+
+🌸 Uppgift 3: Skapa en ny uppgift 
+
+Vad ska ni göra? 
+
+Skapa endpointen POST /tasks. 
+
+Vad betyder POST? 
+
+POST används för att skicka information till servern, exempelvis när någon vill skapa en ny uppgift. 
+
+Varje ny uppgift ska innehålla: 
+
+Egenskap 
+
+Betydelse 
+
+id 
+
+Unikt nummer som skapas med nextId(). 
+
+title 
+
+Uppgiftens titel. Måste finnas. 
+
+dueDate 
+
+Datum då uppgiften ska vara klar. 
+
+done 
+
+Om uppgiften är klar. Ska vara false från början. 
+
+Vad behöver ni använda? 
+
+Funktion 
+
+Vad betyder den? 
+
+post() 
+
+Skapar en POST-endpoint. 
+
+req.body 
+
+Läser informationen som användaren skickar. 
+
+if 
+
+Kontrollerar ett villkor, exempelvis om titel saknas. 
+
+nextId() 
+
+Skapar ett ID. 
+
+push() 
+
+Lägger till uppgiften i arrayen. 
+
+res.status() 
+
+Anger statuskod för svaret. 
+
+Hur ska ni tänka? 
+
+Ta emot informationen. 
+
+Kontrollera att title finns. 
+
+Om titeln saknas, skicka ett felsvar. 
+
+Annars, skapa uppgiften med ett nytt ID. 
+
+Sätt done till false. 
+
+Lägg till uppgiften i tasks. 
+
+Skicka tillbaka den skapade uppgiften med en statuskod som visar att den skapats. 
+
+✅ Målet: Att kunna skapa och spara nya uppgifter. 
+
+ 
+
+🌸 Uppgift 4: Hämta en specifik uppgift 
+
+Vad ska ni göra? 
+
+Skapa en GET-endpoint som hämtar en uppgift med hjälp av dess ID. 
+
+Exempel: 
+
+GET /tasks/002 
+
+Det betyder att servern ska leta efter uppgiften med ID 002. 
+
+Vad behöver ni använda? 
+
+Funktion 
+
+Vad betyder den? 
+
+get() 
+
+Skapar en GET-endpoint. 
+
+req.params 
+
+Hämtar ID-numret från adressen. 
+
+find() 
+
+Letar efter rätt uppgift i arrayen. 
+
+if 
+
+Kontrollerar om uppgiften hittades. 
+
+res.json() 
+
+Skickar tillbaka uppgiften. 
+
+res.status() 
+
+Anger en felkod om uppgiften saknas. 
+
+Hur ska ni tänka? 
+
+Ta emot ID-numret från adressen. 
+
+Leta efter ID-numret i tasks. 
+
+Om uppgiften finns, skicka tillbaka den. 
+
+Om uppgiften inte finns, skicka ett felsvar, exempelvis 404. 
+
+✅ Målet: Att kunna hitta en specifik uppgift. 
+
+ 
+
+🌸 Hur hänger uppgifterna ihop? 
+
+Det här är viktigt när ni parkodar! 
+
+Uppgift 
+
+Vad den gör 
+
+Vad den behöver 
+
+1 
+
+Startar servern 
+
+Express och PORT 
+
+2 
+
+Visar alla uppgifter 
+
+Servern och tasks 
+
+3 
+
+Skapar nya uppgifter 
+
+Servern, tasks och nextId() 
+
+4 
+
+Hittar en uppgift 
+
+Servern och tasks 
+
+Alla uppgifterna bygger alltså på samma server och använder samma lista. 
+
+ 
+
+💗 Hur ska ni parkoda? 
+
+Mitt förslag är: 
+
+Förstå uppgift 1 tillsammans, eftersom resten behöver servern. 
+
+Dela sedan upp arbetet. 
+
+Förklara för varandra vad ni gör och varför. 
+
+Kontrollera tillsammans att alla delar fungerar. 
+
+Ni behöver inte kunna varandras kod utantill, men ni bör förstå vad den gör. 
+
+❤️ Det viktigaste att komma ihåg 
+
+Uppgift 1: Få servern att fungera. 
+
+Uppgift 2: Hämta alla uppgifter. 
+
+Uppgift 3: Skapa nya uppgifter. 
+
+Uppgift 4: Hämta en specifik uppgift. 
+
+Det är hela grunden för labben! 
+
+Mitt tips: Ha den här genomgången bredvid dig när ni programmerar. Då kan du snabbt se vilka funktioner du behöver till varje uppgift, utan att behöva läsa långa förklaringar. 🌸 
